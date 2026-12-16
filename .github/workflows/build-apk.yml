@@ -14,15 +14,13 @@ jobs:
 
       - name: Unpack project ZIP
         run: |
-          ls -la
           python3 -c '
           import glob, os, sys, zipfile
           if not os.path.exists("app/build.gradle.kts"):
               zips = glob.glob("*.zip")
               if not zips:
-                  print("ERROR: No ZIP file found in repo. Upload WestEaling_Cut_Android_APK.zip and tap Commit changes.")
+                  print("ERROR: No ZIP file found in repo.")
                   sys.exit(1)
-              print("Extracting:", zips[0])
               with zipfile.ZipFile(zips[0], "r") as zf:
                   for member in zf.namelist():
                       if not member.startswith(".github/"):
@@ -35,12 +33,14 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Accept Android SDK Licenses & Build APK
+      - name: Accept Licenses & Build APK
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          mkdir -p "$ANDROID_HOME/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n" > "$ANDROID_HOME/licenses/android-sdk-license"
           mkdir -p "$HOME/gradle"
           curl -fsSL https://services.gradle.org/distributions/gradle-8.5-bin.zip -o "$HOME/gradle/gradle.zip"
           python3 -m zipfile -e "$HOME/gradle/gradle.zip" "$HOME/gradle"
+          chmod +x "$HOME/gradle/gradle-8.5/bin/gradle"
           "$HOME/gradle/gradle-8.5/bin/gradle" assembleDebug --no-daemon --stacktrace
 
       - name: Upload WestEalingCut.apk
