@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F7FA" />
+  <title>West Ealing 10-Week Cut</title>
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --card-alt: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --subtle: #64748B;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --indigo: #4F46E5;
+      --indigo-soft: #EEF2FF;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --red: #DC2626;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 247, 250, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      min-height: 48px;
+    }
+
+    .home-btn:active {
+      transform: scale(0.97);
+      background: #E2E8F0;
+    }
+
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .badge-indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.4px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+      letter-spacing: -0.3px;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      min-height: 58px;
+      border: none;
+      border-radius: 16px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 18px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-indigo {
+      background: var(--indigo);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-soft {
+      background: var(--card-alt);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      min-height: 50px;
+      font-size: 15px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Progress Bar */
+    .progress-segments {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .segment {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .segment.done {
+      background: var(--green);
+    }
+
+    .segment.active {
+      background: var(--teal);
+    }
+
+    /* Visual Box */
+    .visual-wrapper {
+      position: relative;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 12px 0 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 195px;
+    }
+
+    .visual-wrapper img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .visual-actions {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      left: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .pill-btn {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.84);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .pill-btn-teal {
+      background: rgba(13, 148, 136, 0.94);
+    }
+
+    /* Cues */
+    .cue-list {
+      margin: 10px 0 14px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .cue-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .cue-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    /* Active Timer / Rep Display */
+    .stage-box {
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      border: 2px solid var(--border);
+      background: var(--card-alt);
+    }
+
+    .stage-box.ready {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+    }
+
+    .stage-box.active {
+      background: #F0FDFA;
+      border-color: var(--teal);
+    }
+
+    .stage-box.rest {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+
+    .stage-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .stage-big {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0;
+    }
+
+    .stage-sub {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Tempo Control */
+    .tempo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      gap: 8px;
+    }
+
+    .tempo-btn {
+      min-width: 68px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tempo-btn:active {
+      background: #E2E8F0;
+    }
+
+    /* Machine Inputs */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .field-box {
+      background: var(--card-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .field-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .field-box input {
+      width: 100%;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .field-help {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    /* Schedule List */
+    .week-block {
+      margin-bottom: 16px;
+    }
+
+    .day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .day-row.today {
+      border-color: var(--teal);
+      background: #F0FDFA;
+    }
+
+    .day-row.done {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .modal-card img, .modal-card svg {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <button id="topHomeBtn" class="home-btn hidden" onclick="goHome()">
+      <span>🏠</span><span>Home</span>
+    </button>
+    <div id="topBrand" class="topbar-title">West Ealing 10-Week Cut</div>
+    <div id="audioStatusBadge" class="badge badge-teal">🔊 Native Ducking</div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span id="homeDatePill" class="badge badge-indigo">Wed, Dec 16</span>
+          <span id="homeProgressPill" class="badge badge-teal">0 / 56 Sessions</span>
+        </div>
+        <h1 id="homeWorkoutTitle">Workout 1: Cardio &amp; Core</h1>
+        <p id="homeWorkoutSubtitle">75 mins • Low-impact fat burn, abdominal machine &amp; 4 zero-ambiguity stretches.</p>
+
+        <div style="margin: 14px 0 16px 0; background: var(--card-alt); border:1px solid var(--border); border-radius:14px; padding:12px 14px;">
+          <div style="font-size:13px; font-weight:800; color:var(--muted); margin-bottom:6px;">TODAY'S LINEUP</div>
+          <div id="homeExercisePreview" style="font-size:15px; font-weight:600; color:var(--text);"></div>
+        </div>
+
+        <button class="btn btn-primary" onclick="startTodayWorkout()">
+          <span>▶</span><span>START TODAY'S WORKOUT</span>
+        </button>
+
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-soft" onclick="launchWorkout('W1')">Workout 1 (Cardio)</button>
+          <button class="btn btn-soft" onclick="launchWorkout('W2')">Workout 2 (Machines)</button>
+        </div>
+      </div>
+
+      <!-- Spotify Audio Ducking Test Card -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <h2 style="margin:0;">Spotify Voice Ducking</h2>
+          <span id="bridgeTypeLabel" class="badge badge-teal">Android APK Mode</span>
+        </div>
+        <p id="bridgeDescText">Smoothly dips Spotify volume while the coach speaks and restores your music automatically afterward.</p>
+        <button class="btn btn-secondary" style="min-height:50px; font-size:15px;" onclick="testVoiceDucking()">
+          <span>🎧</span><span>Test Voice Over Spotify</span>
+        </button>
+      </div>
+
+      <!-- Navigation Cards -->
+      <div class="btn-row">
+        <button class="btn btn-secondary" style="min-height:56px; font-size:15px;" onclick="openScheduleView()">
+          <span>📅</span><span>10-Week Plan</span>
+        </button>
+        <button class="btn btn-secondary" style="min-height:56px; font-size:15px;" onclick="openPacesView()">
+          <span>⏱️</span><span>Rep Paces</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE WORKOUT VIEW ==================== -->
+    <section id="view-workout" class="hidden">
+      <div id="progressSegments" class="progress-segments"></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span id="exCounterBadge" class="badge badge-teal">Exercise 1 of 7</span>
+          <span id="exCategoryBadge" class="badge badge-indigo">Cardio</span>
+        </div>
+
+        <h1 id="exTitle" style="font-size:22px;">Cross Trainer (Elliptical)</h1>
+        <p id="exTargetSummary" style="font-weight:700; color:var(--teal-dark); margin-bottom:6px;">25 mins • Steady pace</p>
+
+        <!-- Machine / Stretch Photo or Diagram -->
+        <div class="visual-wrapper" id="visualBox">
+          <div id="visualRenderArea" style="width:100%; display:flex; justify-content:center; align-items:center;"></div>
+          <div class="visual-actions">
+            <button class="pill-btn" onclick="openZoomModal()">🔍 Zoom</button>
+            <button class="pill-btn pill-btn-teal" onclick="triggerCameraCapture()">📷 My Gym Photo</button>
+          </div>
+        </div>
+        <input type="file" id="gymPhotoInput" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoSelected(event)" />
+
+        <!-- Short Joint-Safe Form Cues -->
+        <ul id="exCueList" class="cue-list"></ul>
+
+        <!-- Interactive Countdown / Rep / Rest Box -->
+        <div id="stageBox" class="stage-box">
+          <div id="stageLabel" class="stage-label">READY TO BEGIN</div>
+          <div id="stageBig" class="stage-big">25:00</div>
+          <div id="stageSub" class="stage-sub">Tap Start below • 3s Get Ready countdown included</div>
+
+          <!-- Adaptive Rep Tempo Adjuster (Shown on Rep Exercises) -->
+          <div id="tempoControlBar" class="tempo-bar hidden">
+            <button class="tempo-btn" onclick="adjustTempo(-1)">- 1s</button>
+            <div style="text-align:center;">
+              <div style="font-size:15px; font-weight:800;" id="tempoValueLabel">5s / rep</div>
+              <button onclick="resetTempo()" style="background:none; border:none; color:var(--teal-dark); font-size:12px; font-weight:700; text-decoration:underline; cursor:pointer; padding:2px;">Reset default</button>
+            </div>
+            <button class="tempo-btn" onclick="adjustTempo(1)">+ 1s</button>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <button id="primaryActionBtn" class="btn btn-primary" onclick="handlePrimaryAction()">
+          <span>▶</span><span>START EXERCISE</span>
+        </button>
+
+        <div id="secondaryControlsRow" class="btn-row" style="margin-top:10px;">
+          <button id="skipPhaseBtn" class="btn btn-soft hidden" onclick="skipCurrentPhase()">Skip 3s / Rest</button>
+          <button id="nextExBtn" class="btn btn-secondary" onclick="goNextExercise()" style="grid-column: span 2;">
+            <span>NEXT EXERCISE</span><span>→</span>
+          </button>
+        </div>
+
+        <!-- Machine Seat Pin & Weight Logger (Shown for Machines) -->
+        <div id="machineSettingsBox" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <div style="font-size:14px; font-weight:800; color:var(--text);">Saved Machine Settings</div>
+          <div class="input-grid">
+            <div class="field-box">
+              <label for="seatPinInput">Seat Height / Pin</label>
+              <input type="text" id="seatPinInput" placeholder="e.g. Seat 4" oninput="saveMachineLog()" />
+            </div>
+            <div class="field-box">
+              <label for="weightKgInput">Weight (kg)</label>
+              <input type="number" id="weightKgInput" inputmode="decimal" placeholder="e.g. 40" oninput="saveMachineLog()" />
+            </div>
+          </div>
+          <div class="field-help">
+            The numbered or yellow adjustment pin on the machine seat so the handles align comfortably with your chest or shoulders.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10-WEEK SCHEDULE VIEW ==================== -->
+    <section id="view-schedule" class="hidden">
+      <div class="card">
+        <h1>10-Week Schedule</h1>
+        <p>Starts Wed, Dec 16 through Fri, Feb 19 • 6 nights/week (Mon–Sat), Sundays off.</p>
+        <div style="background:var(--card-alt); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:14px; color:var(--text);">
+          <strong>Simple Progression Rule:</strong><br/>
+          • <strong>Weights:</strong> When 3×12 feels comfortable, move pin down 1 notch next session.<br/>
+          • <strong>Cardio:</strong> Every 2 weeks, raise treadmill incline by 1% or resistance by 1 level.
+        </div>
+      </div>
+      <div id="scheduleContainer"></div>
+    </section>
+
+    <!-- ==================== REP PACES VIEW ==================== -->
+    <section id="view-paces" class="hidden">
+      <div class="card">
+        <h1>Adaptive Rep Paces</h1>
+        <p>Custom seconds per rep tailored to each machine's range of motion. Adjust anytime here or live during a set.</p>
+        <div id="pacesListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKOUT COMPLETE VIEW ==================== -->
+    <section id="view-complete" class="hidden">
+      <div class="card" style="text-align:center; padding:28px 18px;">
+        <div style="font-size:52px; margin-bottom:8px;">🎉</div>
+        <h1>Session Complete!</h1>
+        <p id="completeSummaryText">Great job finishing tonight's late-night session at West Ealing.</p>
+        <div style="background:var(--green-soft); color:#166534; font-weight:800; padding:12px; border-radius:14px; margin:16px 0;">
+          ✓ Progress Saved to Your 10-Week Plan
+        </div>
+        <button class="btn btn-primary" onclick="goHome()">
+          <span>🏠</span><span>BACK TO HOME</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Zoom Modal -->
+  <div id="zoomModal" class="modal-backdrop" onclick="closeZoomModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h2 id="zoomTitle" style="margin-bottom:10px;">Exercise Visual</h2>
+      <div id="zoomContent"></div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn btn-primary" style="min-height:48px; font-size:15px;" onclick="closeZoomModal(); triggerCameraCapture();">📷 Replace Photo</button>
+        <button class="btn btn-secondary" style="min-height:48px; font-size:15px;" onclick="closeZoomModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== NATIVE ANDROID AUDIO DUCKING BRIDGE ====================
+    const VoiceCoach = {
+      isNativeAndroid() {
+        return typeof window.AndroidVoice !== "undefined" && window.AndroidVoice !== null;
+      },
+      speak(text) {
+        if (!text) return;
+        try {
+          if (this.isNativeAndroid()) {
+            window.AndroidVoice.speak(text);
+            return;
+          }
+        } catch (e) {
+          console.warn("AndroidVoice bridge error:", e);
+        }
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.rate = 1.02;
+          utter.pitch = 1.0;
+          window.speechSynthesis.speak(utter);
+        }
+      },
+      stop() {
+        try {
+          if (this.isNativeAndroid() && window.AndroidVoice.stop) {
+            window.AndroidVoice.stop();
+          }
+        } catch (e) {}
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+    };
+
+    // ==================== OFFLINE VECTOR DIAGRAMS ====================
+    const SVG_DIAGRAMS = {
+      elliptical: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="135" cy="135" rx="48" ry="16" fill="none" stroke="#0D9488" stroke-width="4"/>
+        <circle cx="105" cy="135" r="18" fill="#CCFBF1" stroke="#0D9488" stroke-width="3"/>
+        <line x1="195" y1="155" x2="215" y2="50" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+        <line x1="175" y1="135" x2="205" y2="42" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+        <rect x="195" y="34" width="32" height="18" rx="4" fill="#0F172A"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">CROSS TRAINER • SMOOTH LOW-IMPACT STRIDE</text>
+      </svg>`,
+      treadmill: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <line x1="70" y1="145" x2="235" y2="112" stroke="#0D9488" stroke-width="10" stroke-linecap="round"/>
+        <line x1="225" y1="115" x2="238" y2="46" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+        <rect x="218" y="36" width="38" height="16" rx="4" fill="#0F172A"/>
+        <path d="M 80 155 A 45 45 0 0 0 112 138" fill="none" stroke="#D97706" stroke-width="2.5"/>
+        <text x="132" y="148" font-family="sans-serif" font-size="12" font-weight="bold" fill="#D97706">6%–10% INCLINE</text>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">INCLINE WALK • 4.5–5.5 KM/H • HANDS FREE</text>
+      </svg>`,
+      abcrunch: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="115" y="112" width="52" height="12" rx="4" fill="#334155"/>
+        <line x1="140" y1="124" x2="140" y2="155" stroke="#334155" stroke-width="5"/>
+        <rect x="112" y="65" width="12" height="52" rx="4" fill="#334155"/>
+        <path d="M 145 64 Q 175 64 175 95" fill="none" stroke="#0D9488" stroke-width="5" stroke-linecap="round"/>
+        <rect x="200" y="55" width="34" height="95" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">ABDOMINAL CRUNCH MACHINE • CURL RIBS TO HIPS</text>
+      </svg>`,
+      legpress: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <line x1="85" y1="95" x2="115" y2="142" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+        <line x1="115" y1="142" x2="150" y2="142" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+        <line x1="130" y1="135" x2="225" y2="62" stroke="#94A3B8" stroke-width="5"/>
+        <line x1="210" y1="45" x2="245" y2="82" stroke="#0D9488" stroke-width="10" stroke-linecap="round"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">LEG PRESS • PUSH THROUGH HEELS • SOFT KNEES</text>
+      </svg>`,
+      chestpress: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="115" y="114" width="48" height="10" rx="4" fill="#334155"/>
+        <rect x="112" y="60" width="12" height="58" rx="4" fill="#334155"/>
+        <line x1="135" y1="55" x2="155" y2="95" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>
+        <line x1="155" y1="82" x2="195" y2="82" stroke="#0D9488" stroke-width="3" stroke-dasharray="4 3"/>
+        <rect x="205" y="55" width="32" height="95" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">CHEST PRESS • HANDLES AT MID-CHEST HEIGHT</text>
+      </svg>`,
+      seatedrow: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="165" y="114" width="48" height="10" rx="4" fill="#334155"/>
+        <rect x="155" y="68" width="12" height="44" rx="4" fill="#0D9488"/>
+        <line x1="145" y1="55" x2="135" y2="95" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>
+        <rect x="85" y="55" width="32" height="95" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">SEATED ROW • CHEST ON PAD • SQUEEZE BACK</text>
+      </svg>`,
+      shoulderpress: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="120" y="116" width="48" height="10" rx="4" fill="#334155"/>
+        <rect x="116" y="64" width="12" height="56" rx="4" fill="#334155"/>
+        <path d="M 135 66 L 165 66 L 165 42" fill="none" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>
+        <rect x="200" y="55" width="32" height="95" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">SHOULDER PRESS • HANDLES AT EAR LEVEL</text>
+      </svg>`,
+      bike: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="155" cy="128" r="24" fill="#CCFBF1" stroke="#0D9488" stroke-width="4"/>
+        <line x1="115" y1="88" x2="155" y2="128" stroke="#334155" stroke-width="5"/>
+        <rect x="102" y="82" width="26" height="8" rx="4" fill="#0F172A"/>
+        <line x1="185" y1="128" x2="205" y2="55" stroke="#334155" stroke-width="5"/>
+        <rect x="192" y="46" width="28" height="12" rx="4" fill="#0F172A"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">STATIONARY BIKE • ZERO KNEE IMPACT</text>
+      </svg>`,
+      stretch_calf: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <line x1="215" y1="45" x2="215" y2="155" stroke="#334155" stroke-width="6"/>
+        <circle cx="165" cy="62" r="11" fill="#0D9488"/>
+        <line x1="168" y1="74" x2="178" y2="110" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>
+        <line x1="178" y1="110" x2="195" y2="153" stroke="#0D9488" stroke-width="5"/>
+        <line x1="178" y1="110" x2="122" y2="153" stroke="#0D9488" stroke-width="5"/>
+        <line x1="172" y1="84" x2="212" y2="84" stroke="#0D9488" stroke-width="4"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">STANDING CALF STRETCH • BACK HEEL FLAT</text>
+      </svg>`,
+      stretch_hamstring: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="175" y="118" width="65" height="10" rx="3" fill="#334155"/>
+        <line x1="185" y1="128" x2="185" y2="155" stroke="#334155" stroke-width="4"/>
+        <line x1="230" y1="128" x2="230" y2="155" stroke="#334155" stroke-width="4"/>
+        <circle cx="132" cy="62" r="11" fill="#0D9488"/>
+        <line x1="128" y1="74" x2="122" y2="112" stroke="#0D9488" stroke-width="6"/>
+        <line x1="122" y1="112" x2="122" y2="154" stroke="#0D9488" stroke-width="5"/>
+        <line x1="122" y1="112" x2="185" y2="116" stroke="#0D9488" stroke-width="5"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">BENCH HAMSTRING STRETCH • STRAIGHT BACK</text>
+      </svg>`,
+      stretch_fig4: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="120" y="116" width="65" height="10" rx="3" fill="#334155"/>
+        <line x1="130" y1="126" x2="130" y2="155" stroke="#334155" stroke-width="4"/>
+        <line x1="175" y1="126" x2="175" y2="155" stroke="#334155" stroke-width="4"/>
+        <circle cx="145" cy="62" r="11" fill="#0D9488"/>
+        <line x1="145" y1="74" x2="145" y2="114" stroke="#0D9488" stroke-width="6"/>
+        <path d="M 145 114 L 185 114 L 185 154" fill="none" stroke="#0D9488" stroke-width="5"/>
+        <path d="M 145 114 L 172 102 L 185 114" fill="none" stroke="#D97706" stroke-width="4"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">SEATED FIGURE-FOUR • ANKLE OVER KNEE</text>
+      </svg>`,
+      stretch_catcow: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="125" y="116" width="60" height="10" rx="3" fill="#334155"/>
+        <circle cx="155" cy="62" r="11" fill="#0D9488"/>
+        <path d="M 155 74 Q 140 94 155 114" fill="none" stroke="#0D9488" stroke-width="6"/>
+        <path d="M 155 74 Q 170 94 155 114" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="4 3"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">SEATED CAT-COW • ARCH &amp; ROUND SPINE SLOWLY</text>
+      </svg>`,
+      stretch_chest: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <line x1="200" y1="42" x2="200" y2="155" stroke="#334155" stroke-width="6"/>
+        <circle cx="150" cy="62" r="11" fill="#0D9488"/>
+        <line x1="150" y1="74" x2="150" y2="116" stroke="#0D9488" stroke-width="6"/>
+        <line x1="150" y1="116" x2="150" y2="154" stroke="#0D9488" stroke-width="5"/>
+        <path d="M 150 84 L 198 84 L 198 62" fill="none" stroke="#0D9488" stroke-width="5"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">RACK CHEST OPENER • FOREARM ON POST</text>
+      </svg>`,
+      stretch_twist: `<svg viewBox="0 0 320 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="180" fill="#F8FAFC"/>
+        <line x1="40" y1="155" x2="280" y2="155" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="125" y="116" width="60" height="10" rx="3" fill="#334155"/>
+        <circle cx="155" cy="62" r="11" fill="#0D9488"/>
+        <line x1="155" y1="74" x2="155" y2="114" stroke="#0D9488" stroke-width="6"/>
+        <path d="M 130 85 A 28 10 0 1 0 180 85" fill="none" stroke="#D97706" stroke-width="3"/>
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">SEATED TORSO TWIST • HAND ON OPPOSITE KNEE</text>
+      </svg>`
+    };
+
+    // ==================== WORKOUT DEFINITIONS ====================
+    const WORKOUTS = {
+      W1: {
+        id: "W1",
+        title: "Workout 1: Cardio & Core",
+        subtitle: "75 mins • Low-impact cardio, abdominal machine & 4 zero-ambiguity stretches.",
+        exercises: [
+          {
+            id: "elliptical",
+            name: "Cross Trainer (Elliptical)",
+            category: "Cardio • Low Impact",
+            type: "timer",
+            durationSec: 25 * 60,
+            sets: 1,
+            bilateral: false,
+            isMachine: false,
+            svgKey: "elliptical",
+            summary: "25 mins • Smooth, steady stride",
+            cues: [
+              "Keep feet flat on the pedals and posture upright.",
+              "Set moderate resistance where you can still speak short sentences."
+            ]
+          },
+          {
+            id: "treadmill",
+            name: "Incline Treadmill Walk",
+            category: "Cardio • Fat Burn",
+            type: "timer",
+            durationSec: 25 * 60,
+            sets: 1,
+            bilateral: false,
+            isMachine: false,
+            svgKey: "treadmill",
+            summary: "25 mins • 6%–10% incline • 4.5–5.5 km/h",
+            cues: [
+              "Walk briskly without holding onto the side rails so you burn more calories.",
+              "Increase incline by 1% every 2 weeks as endurance improves."
+            ]
+          },
+          {
+            id: "abcrunch",
+            name: "Abdominal Crunch Machine",
+            category: "Fixed-Path Machine",
+            type: "reps",
+            sets: 3,
+            reps: 15,
+            defaultTempo: 4,
+            restSec: 60,
+            isMachine: true,
+            svgKey: "abcrunch",
+            summary: "3 sets × 15 reps • 60s rest",
+            cues: [
+              "Exhale as you curl your ribs smoothly down toward your hips.",
+              "Control the weight back up—never let the stack slam."
+            ]
+          },
+          {
+            id: "stretch_calf",
+            name: "Standing Calf Stretch",
+            category: "Zero-Ambiguity Stretch",
+            type: "stretch_timer",
+            sets: 2,
+            holdSec: 45,
+            bilateral: true,
+            restSec: 15,
+            isMachine: false,
+            svgKey: "stretch_calf",
+            summary: "2 sets × 45s per leg",
+            cues: [
+              "Place hands on a machine frame, step one foot back, and press the back heel flat.",
+              "Keep the back knee straight until you feel a gentle calf stretch."
+            ]
+          },
+          {
+            id: "stretch_hamstring_w1",
+            name: "Bench Elevated Hamstring Stretch",
+            category: "Zero-Ambiguity Stretch",
+            type: "stretch_timer",
+            sets: 2,
+            holdSec: 45,
+            bilateral: true,
+            restSec: 15,
+            isMachine: false,
+            svgKey: "stretch_hamstring",
+            summary: "2 sets × 45s per leg",
+            cues: [
+              "Rest one heel on a flat weight bench with a soft, unlocked knee.",
+              "Hinge slightly forward from your hips with a straight back."
+            ]
+          },
+          {
+            id: "stretch_fig4",
+            name: "Seated Figure-Four Hip Stretch",
+            category: "Zero-Ambiguity Stretch",
+            type: "stretch_timer",
+            sets: 2,
+            holdSec: 45,
+            bilateral: true,
+            restSec: 15,
+            isMachine: false,
+            svgKey: "stretch_fig4",
+            summary: "2 sets × 45s per side",
+            cues: [
+              "Sit upright on a weight bench and rest one ankle across your opposite knee.",
+              "Lean slightly forward until you feel a comfortable stretch in the outer hip."
+            ]
+          },
+          {
+            id: "stretch_catcow",
+            name: "Seated Cat-Cow Spine Stretch",
+            category: "Zero-Ambiguity Stretch",
+            type: "reps",
+            sets: 2,
+            reps: 10,
+            defaultTempo: 6,
+            restSec: 20,
+            isMachine: false,
+            svgKey: "stretch_catcow",
+            summary: "2 sets × 10 slow reps",
+            cues: [
+              "Sit on a bench with hands on knees; inhale and gently arch your chest forward.",
+              "Exhale and slowly round your upper back, tucking chin slightly."
+            ]
+          }
+        ]
+      },
+      W2: {
+        id: "W2",
+        title: "Workout 2: Full-Body Machines",
+        subtitle: "75 mins • 4 fixed-path machines, 25m cardio & 3 bench stretches.",
+        exercises: [
+          {
+            id: "legpress",
+            name: "Leg Press Machine",
+            category: "Fixed-Path Machine",
+            type: "reps",
+            sets: 3,
+            reps: 12,
+            defaultTempo: 5,
+            restSec: 75,
+            isMachine: true,
+            svgKey: "legpress",
+            summary: "3 sets × 12 reps • 75s rest",
+            cues: [
+              "Place feet shoulder-width apart on the footplate and keep lower back flat against the pad.",
+              "Push through your heels and stop just short of locking your knees."
+            ]
+          },
+          {
+            id: "chestpress",
+            name: "Chest Press Machine",
+            category: "Fixed-Path Machine",
+            type: "reps",
+            sets: 3,
+            reps: 12,
+            defaultTempo: 5,
+            restSec: 75,
+            isMachine: true,
+            svgKey: "chestpress",
+            summary: "3 sets × 12 reps • 75s rest",
+            cues: [
+              "Adjust seat height so handles line up with the middle of your chest.",
+              "Press forward smoothly and return with a controlled 2–3 second count."
+            ]
+          },
+          {
+            id: "seatedrow",
+            name: "Seated Row Machine",
+            category: "Fixed-Path Machine",
+            type: "reps",
+            sets: 3,
+            reps: 12,
+            defaultTempo: 4,
+            restSec: 75,
+            isMachine: true,
+            svgKey: "seatedrow",
+            summary: "3 sets × 12 reps • 75s rest",
+            cues: [
+              "Keep your chest pressed firmly against the front pad throughout every rep.",
+              "Pull handles back and squeeze your shoulder blades together."
+            ]
+          },
+          {
+            id: "shoulderpress",
+            name: "Shoulder Press Machine",
+            category: "Fixed-Path Machine",
+            type: "reps",
+            sets: 3,
+            reps: 12,
+            defaultTempo: 4,
+            restSec: 75,
+            isMachine: true,
+            svgKey: "shoulderpress",
+            summary: "3 sets × 12 reps • 75s rest",
+            cues: [
+              "Set seat height so handles start at ear/shoulder height.",
+              "Press straight up smoothly without arching your lower back off the pad."
+            ]
+          },
+          {
+            id: "bike",
+            name: "Stationary Bike (or Treadmill Walk)",
+            category: "Cardio • Joint-Free",
+            type: "timer",
+            durationSec: 25 * 60,
+            sets: 1,
+            bilateral: false,
+            isMachine: true,
+            svgKey: "bike",
+            summary: "25 mins • Steady Zone-2 fat-burn pace",
+            cues: [
+              "Set seat height so your knee has a slight bend at the bottom of the pedal stroke.",
+              "Maintain a steady cadence of 65–80 RPM."
+            ]
+          },
+          {
+            id: "stretch_chest",
+            name: "Bench / Rack Chest Opener",
+            category: "Zero-Ambiguity Stretch",
+            type: "stretch_timer",
+            sets: 2,
+            holdSec: 40,
+            bilateral: true,
+            restSec: 15,
+            isMachine: false,
+            svgKey: "stretch_chest",
+            summary: "2 sets × 40s per side",
+            cues: [
+              "Place one forearm vertically against a power rack post at shoulder height.",
+              "Step slightly forward and turn chest gently away until you feel a stretch."
+            ]
+          },
+          {
+            id: "stretch_hamstring_w2",
+            name: "Bench Elevated Hamstring Stretch",
+            category: "Zero-Ambiguity Stretch",
+            type: "stretch_timer",
+            sets: 2,
+            holdSec: 40,
+            bilateral: true,
+            restSec: 15,
+            isMachine: false,
+            svgKey: "stretch_hamstring",
+            summary: "2 sets × 40s per leg",
+            cues: [
+              "Place one heel on a flat bench with your knee slightly soft.",
+              "Lean gently forward from the hips with a flat back."
+            ]
+          },
+          {
+            id: "stretch_twist",
+            name: "Seated Torso Twist",
+            category: "Zero-Ambiguity Stretch",
+            type: "stretch_timer",
+            sets: 2,
+            holdSec: 40,
+            bilateral: true,
+            restSec: 15,
+            isMachine: false,
+            svgKey: "stretch_twist",
+            summary: "2 sets × 40s per side",
+            cues: [
+              "Sit tall on a weight bench with feet planted flat on the floor.",
+              "Place right hand on outside of left knee and gently rotate shoulders left."
+            ]
+          }
+        ]
+      }
+    };
+
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = "west_ealing_cut_v4";
+    let appState = {
+      completedDates: {},
+      machineLogs: {},
+      customTempos: {},
+      customPhotos: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        alert("Storage limit reached. Try replacing an older custom photo if needed.");
+      }
+    }
+
+    // ==================== 10-WEEK CALENDAR GENERATOR (DEC 16, 2026 - FEB 19, 2027) ====================
+    function buildTenWeekCalendar() {
+      const start = new Date(2026, 11, 16); // Wed Dec 16, 2026
+      const end = new Date(2027, 1, 19);    // Fri Feb 19, 2027
+      const days = [];
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      let cur = new Date(start);
+      let idx = 0;
+      while (cur <= end) {
+        const dow = cur.getDay();
+        const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
+        const label = `${dayNames[dow]}, ${monthNames[cur.getMonth()]} ${cur.getDate()}`;
+        let workoutId = "REST";
+        if (dow === 1 || dow === 3 || dow === 5) workoutId = "W1";
+        if (dow === 2 || dow === 4 || dow === 6) workoutId = "W2";
+        const weekNum = Math.floor(idx / 7) + 1;
+        days.push({ iso, label, dow, workoutId, weekNum });
+        cur.setDate(cur.getDate() + 1);
+        idx++;
+      }
+      return days;
+    }
+
+    const TEN_WEEK_DAYS = buildTenWeekCalendar();
+
+    function getTodayDayObj() {
+      const now = new Date();
+      const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const found = TEN_WEEK_DAYS.find(d => d.iso === iso);
+      if (found) return found;
+      return TEN_WEEK_DAYS[0];
+    }
+
+    // ==================== ACTIVE WORKOUT ENGINE ====================
+    let activeWorkoutId = "W1";
+    let activeExIndex = 0;
+    let timerInterval = null;
+
+    let phase = "idle";
+    let isPaused = false;
+    let currentSet = 1;
+    let currentSide = 1;
+    let countdownRemaining = 0;
+    let currentRep = 0;
+    let repElapsedSec = 0;
+
+    function clearTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function getCurrentExercise() {
+      return WORKOUTS[activeWorkoutId].exercises[activeExIndex];
+    }
+
+    function getExerciseTempo(ex) {
+      return appState.customTempos[ex.id] || ex.defaultTempo || 4;
+    }
+
+    // ==================== NAVIGATION ====================
+    function showView(viewId) {
+      clearTimer();
+      VoiceCoach.stop();
+      ["view-home", "view-workout", "view-schedule", "view-paces", "view-complete"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+
+      const homeBtn = document.getElementById("topHomeBtn");
+      const topBrand = document.getElementById("topBrand");
+      if (viewId === "view-home") {
+        homeBtn.classList.add("hidden");
+        topBrand.classList.remove("hidden");
+        renderHome();
+      } else {
+        homeBtn.classList.remove("hidden");
+        topBrand.classList.add("hidden");
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      showView("view-home");
+    }
+
+    window.handleAndroidBack = function() {
+      const homeVisible = !document.getElementById("view-home").classList.contains("hidden");
+      if (!homeVisible) {
+        goHome();
+        return "handled";
+      }
+      return "exit";
+    };
+
+    // ==================== HOME RENDER ====================
+    function renderHome() {
+      const today = getTodayDayObj();
+      const totalSessions = TEN_WEEK_DAYS.filter(d => d.workoutId !== "REST").length;
+      const doneCount = Object.keys(appState.completedDates).length;
+
+      document.getElementById("homeDatePill").textContent = today.label;
+      document.getElementById("homeProgressPill").textContent = `${doneCount} / ${totalSessions} Sessions`;
+
+      const wId = today.workoutId === "REST" ? "W1" : today.workoutId;
+      const w = WORKOUTS[wId];
+
+      if (today.workoutId === "REST") {
+        document.getElementById("homeWorkoutTitle").textContent = "Sunday Rest & Recovery";
+        document.getElementById("homeWorkoutSubtitle").textContent = "Scheduled day off—or tap below if you're heading in tonight.";
+      } else {
+        document.getElementById("homeWorkoutTitle").textContent = w.title;
+        document.getElementById("homeWorkoutSubtitle").textContent = w.subtitle;
+      }
+
+      document.getElementById("homeExercisePreview").innerHTML = w.exercises
+        .map((ex, i) => `${i + 1}. ${ex.name} <span style="color:var(--subtle); font-weight:500;">(${ex.summary.split("•")[0].trim()})</span>`)
+        .join("<br/>");
+
+      if (VoiceCoach.isNativeAndroid()) {
+        document.getElementById("audioStatusBadge").textContent = "🔊 Android Ducking Active";
+        document.getElementById("bridgeTypeLabel").textContent = "Native APK AudioFocus";
+      } else {
+        document.getElementById("audioStatusBadge").textContent = "🔊 Voice Coach Ready";
+        document.getElementById("bridgeTypeLabel").textContent = "Web Preview Mode";
+      }
+    }
+
+    function testVoiceDucking() {
+      VoiceCoach.speak("Get ready. Three, two, one. Rep one. Spotify should smoothly dip while I speak and return to full volume now.");
+    }
+
+    function startTodayWorkout() {
+      const today = getTodayDayObj();
+      const wId = today.workoutId === "REST" ? "W1" : today.workoutId;
+      launchWorkout(wId);
+    }
+
+    function launchWorkout(wId) {
+      activeWorkoutId = wId;
+      activeExIndex = 0;
+      showView("view-workout");
+      loadExercise(0);
+    }
+
+    // ==================== EXERCISE SCREEN RENDER & TIMER LOGIC ====================
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function loadExercise(index) {
+      clearTimer();
+      VoiceCoach.stop();
+      activeExIndex = index;
+      const w = WORKOUTS[activeWorkoutId];
+      const ex = w.exercises[index];
+
+      phase = "idle";
+      isPaused = false;
+      currentSet = 1;
+      currentSide = 1;
+      currentRep = 0;
+      repElapsedSec = 0;
+
+      const segContainer = document.getElementById("progressSegments");
+      segContainer.innerHTML = w.exercises.map((_, i) => {
+        const cls = i < index ? "segment done" : (i === index ? "segment active" : "segment");
+        return `<div class="${cls}" onclick="loadExercise(${i})" title="Jump to exercise ${i + 1}"></div>`;
+      }).join("");
+
+      document.getElementById("exCounterBadge").textContent = `Exercise ${index + 1} of ${w.exercises.length}`;
+      document.getElementById("exCategoryBadge").textContent = ex.category;
+      document.getElementById("exTitle").textContent = ex.name;
+      document.getElementById("exTargetSummary").textContent = ex.summary;
+
+      renderExerciseVisual(ex);
+      document.getElementById("exCueList").innerHTML = ex.cues.map(c => `<li>${c}</li>`).join("");
+
+      const settingsBox = document.getElementById("machineSettingsBox");
+      if (ex.isMachine) {
+        settingsBox.classList.remove("hidden");
+        const saved = appState.machineLogs[ex.id] || {};
+        document.getElementById("seatPinInput").value = saved.seat || "";
+        document.getElementById("weightKgInput").value = saved.weight || "";
+      } else {
+        settingsBox.classList.add("hidden");
+      }
+
+      const tempoBar = document.getElementById("tempoControlBar");
+      if (ex.type === "reps") {
+        tempoBar.classList.remove("hidden");
+        document.getElementById("tempoValueLabel").textContent = `${getExerciseTempo(ex)}s / rep`;
+      } else {
+        tempoBar.classList.add("hidden");
+      }
+
+      updateStageUI();
+    }
+
+    function renderExerciseVisual(ex) {
+      const renderArea = document.getElementById("visualRenderArea");
+      const customPhoto = appState.customPhotos[ex.id];
+      if (customPhoto) {
+        renderArea.innerHTML = `<img src="${customPhoto}" alt="${ex.name}" />`;
+      } else {
+        renderArea.innerHTML = SVG_DIAGRAMS[ex.svgKey] || "";
+      }
+    }
+
+    function updateStageUI() {
+      const ex = getCurrentExercise();
+      const box = document.getElementById("stageBox");
+      const labelEl = document.getElementById("stageLabel");
+      const bigEl = document.getElementById("stageBig");
+      const subEl = document.getElementById("stageSub");
+      const primaryBtn = document.getElementById("primaryActionBtn");
+      const skipBtn = document.getElementById("skipPhaseBtn");
+      const nextBtn = document.getElementById("nextExBtn");
+
+      box.className = "stage-box";
+      skipBtn.classList.add("hidden");
+      nextBtn.style.gridColumn = "span 2";
+
+      if (phase === "idle") {
+        labelEl.textContent = "READY TO START";
+        if (ex.type === "timer") {
+          bigEl.textContent = formatSeconds(ex.durationSec);
+          subEl.textContent = "Includes 3-second Get Ready countdown";
+        } else if (ex.type === "stretch_timer") {
+          bigEl.textContent = `0:${String(ex.holdSec).padStart(2, "0")}`;
+          subEl.textContent = `Set 1 of ${ex.sets} • ${ex.bilateral ? "Left & Right sides" : "Hold"}`;
+        } else {
+          bigEl.textContent = `0 / ${ex.reps}`;
+          subEl.textContent = `Set 1 of ${ex.sets} • ${getExerciseTempo(ex)}s per rep`;
+        }
+        primaryBtn.className = "btn btn-primary";
+        primaryBtn.innerHTML = `<span>▶</span><span>START EXERCISE</span>`;
+      } else if (phase === "get_ready") {
+        box.classList.add("ready");
+        labelEl.textContent = "GET READY";
+        bigEl.textContent = countdownRemaining;
+        const sideText = ex.bilateral ? (currentSide === 1 ? " • Left Side" : " • Right Side") : "";
+        subEl.textContent = `Set ${currentSet} of ${ex.sets}${sideText} starting...`;
+        primaryBtn.className = "btn btn-indigo";
+        primaryBtn.innerHTML = isPaused ? `<span>▶</span><span>RESUME</span>` : `<span>⏸</span><span>PAUSE</span>`;
+        skipBtn.classList.remove("hidden");
+        skipBtn.textContent = "Skip 3s";
+        nextBtn.style.gridColumn = "span 1";
+      } else if (phase === "active") {
+        box.classList.add("active");
+        if (ex.type === "timer") {
+          labelEl.textContent = "TIME REMAINING";
+          bigEl.textContent = formatSeconds(countdownRemaining);
+          subEl.textContent = "Steady, comfortable pace";
+        } else if (ex.type === "stretch_timer") {
+          const sideLabel = ex.bilateral ? (currentSide === 1 ? "LEFT SIDE" : "RIGHT SIDE") : "HOLD STRETCH";
+          labelEl.textContent = `SET ${currentSet}/${ex.sets} • ${sideLabel}`;
+          bigEl.textContent = `${countdownRemaining}s`;
+          subEl.textContent = "Breathe slowly and relax into the stretch";
+        } else {
+          labelEl.textContent = `SET ${currentSet} OF ${ex.sets}`;
+          bigEl.textContent = `${currentRep} / ${ex.reps}`;
+          subEl.textContent = `Rep pace: ${getExerciseTempo(ex)}s per rep`;
+        }
+        primaryBtn.className = "btn btn-primary";
+        primaryBtn.innerHTML = isPaused ? `<span>▶</span><span>RESUME</span>` : `<span>⏸</span><span>PAUSE</span>`;
+      } else if (phase === "rest") {
+        box.classList.add("rest");
+        labelEl.textContent = "REST & RECOVER";
+        bigEl.textContent = `${countdownRemaining}s`;
+        subEl.textContent = `Up next: Set ${currentSet} of ${ex.sets}`;
+        primaryBtn.className = "btn btn-amber";
+        primaryBtn.innerHTML = isPaused ? `<span>▶</span><span>RESUME REST</span>` : `<span>⏸</span><span>PAUSE REST</span>`;
+        skipBtn.classList.remove("hidden");
+        skipBtn.textContent = "Skip Rest";
+        nextBtn.style.gridColumn = "span 1";
+      } else if (phase === "done") {
+        box.classList.add("active");
+        labelEl.textContent = "EXERCISE COMPLETE";
+        bigEl.textContent = "✓";
+        subEl.textContent = "Tap Next Exercise below when ready";
+        primaryBtn.className = "btn btn-secondary";
+        primaryBtn.innerHTML = `<span>↻</span><span>REPEAT EXERCISE</span>`;
+      }
+
+      const isLast = activeExIndex === WORKOUTS[activeWorkoutId].exercises.length - 1;
+      nextBtn.innerHTML = isLast ? `<span>FINISH WORKOUT</span><span>✓</span>` : `<span>NEXT EXERCISE</span><span>→</span>`;
+    }
+
+    function handlePrimaryAction() {
+      if (phase === "idle" || phase === "done") {
+        currentSet = 1;
+        currentSide = 1;
+        beginGetReadyCountdown();
+        return;
+      }
+      isPaused = !isPaused;
+      updateStageUI();
+    }
+
+    function beginGetReadyCountdown() {
+      clearTimer();
+      const ex = getCurrentExercise();
+      phase = "get_ready";
+      isPaused = false;
+      countdownRemaining = 3;
+      updateStageUI();
+
+      const sideCue = ex.bilateral ? (currentSide === 1 ? "Left side. " : "Right side. ") : "";
+      VoiceCoach.speak(`${sideCue}Get ready. 3.`);
+
+      timerInterval = setInterval(() => {
+        if (isPaused) return;
+        countdownRemaining--;
+        if (countdownRemaining > 0) {
+          VoiceCoach.speak(`${countdownRemaining}`);
+          updateStageUI();
+        } else {
+          clearTimer();
+          startActivePhase();
+        }
+      }, 1000);
+    }
+
+    function startActivePhase() {
+      clearTimer();
+      const ex = getCurrentExercise();
+      phase = "active";
+      isPaused = false;
+
+      if (ex.type === "timer") {
+        countdownRemaining = ex.durationSec;
+        VoiceCoach.speak(`Start ${ex.name}.`);
+        updateStageUI();
+        timerInterval = setInterval(() => {
+          if (isPaused) return;
+          countdownRemaining--;
+          if (countdownRemaining === Math.floor(ex.durationSec / 2)) {
+            VoiceCoach.speak("Halfway there. Keep a steady pace.");
+          } else if (countdownRemaining === 10) {
+            VoiceCoach.speak("10 seconds left.");
+          }
+          if (countdownRemaining <= 0) {
+            clearTimer();
+            completeExercise();
+          } else {
+            updateStageUI();
+          }
+        }, 1000);
+      } else if (ex.type === "stretch_timer") {
+        countdownRemaining = ex.holdSec;
+        const sideMsg = ex.bilateral ? (currentSide === 1 ? "Hold left side." : "Hold right side.") : "Hold stretch.";
+        VoiceCoach.speak(sideMsg);
+        updateStageUI();
+        timerInterval = setInterval(() => {
+          if (isPaused) return;
+          countdownRemaining--;
+          if (countdownRemaining === 10) {
+            VoiceCoach.speak("10 seconds left.");
+          }
+          if (countdownRemaining <= 0) {
+            clearTimer();
+            handleStretchIntervalFinished();
+          } else {
+            updateStageUI();
+          }
+        }, 1000);
+      } else if (ex.type === "reps") {
+        currentRep = 1;
+        repElapsedSec = 0;
+        VoiceCoach.speak("Rep 1");
+        updateStageUI();
+
+        timerInterval = setInterval(() => {
+          if (isPaused) return;
+          const tempo = getExerciseTempo(ex);
+          repElapsedSec++;
+          if (repElapsedSec >= tempo) {
+            repElapsedSec = 0;
+            if (currentRep < ex.reps) {
+              currentRep++;
+              VoiceCoach.speak(`Rep ${currentRep}`);
+              updateStageUI();
+            } else {
+              clearTimer();
+              handleRepSetFinished();
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function handleStretchIntervalFinished() {
+      const ex = getCurrentExercise();
+      if (ex.bilateral && currentSide === 1) {
+        currentSide = 2;
+        VoiceCoach.speak("Switch sides.");
+        beginGetReadyCountdown();
+        return;
+      }
+      if (currentSet < ex.sets) {
+        currentSet++;
+        currentSide = 1;
+        startRestPhase(ex.restSec || 15);
+      } else {
+        completeExercise();
+      }
+    }
+
+    function handleRepSetFinished() {
+      const ex = getCurrentExercise();
+      if (currentSet < ex.sets) {
+        currentSet++;
+        startRestPhase(ex.restSec || 60);
+      } else {
+        completeExercise();
+      }
+    }
+
+    function startRestPhase(seconds) {
+      clearTimer();
+      phase = "rest";
+      isPaused = false;
+      countdownRemaining = seconds;
+      VoiceCoach.speak(`Set complete. Rest ${seconds} seconds.`);
+      updateStageUI();
+
+      timerInterval = setInterval(() => {
+        if (isPaused) return;
+        countdownRemaining--;
+        if (countdownRemaining === 10) {
+          VoiceCoach.speak("10 seconds rest left.");
+        }
+        if (countdownRemaining <= 0) {
+          clearTimer();
+          beginGetReadyCountdown();
+        } else {
+          updateStageUI();
+        }
+      }, 1000);
+    }
+
+    function skipCurrentPhase() {
+      clearTimer();
+      if (phase === "get_ready") {
+        startActivePhase();
+      } else if (phase === "rest") {
+        beginGetReadyCountdown();
+      }
+    }
+
+    function completeExercise() {
+      phase = "done";
+      VoiceCoach.speak("Exercise complete. Well done.");
+      updateStageUI();
+    }
+
+    function goNextExercise() {
+      clearTimer();
+      VoiceCoach.stop();
+      const w = WORKOUTS[activeWorkoutId];
+      if (activeExIndex < w.exercises.length - 1) {
+        loadExercise(activeExIndex + 1);
+      } else {
+        const today = getTodayDayObj();
+        appState.completedDates[today.iso] = activeWorkoutId;
+        saveState();
+        document.getElementById("completeSummaryText").textContent =
+          `You completed ${w.title} (${w.exercises.length} exercises). Great work!`;
+        VoiceCoach.speak("Workout complete! Great job tonight.");
+        showView("view-complete");
+      }
+    }
+
+    // ==================== TEMPO & LOGS ====================
+    function adjustTempo(delta) {
+      const ex = getCurrentExercise();
+      const cur = getExerciseTempo(ex);
+      const next = Math.max(1, Math.min(20, cur + delta));
+      appState.customTempos[ex.id] = next;
+      saveState();
+      document.getElementById("tempoValueLabel").textContent = `${next}s / rep`;
+      updateStageUI();
+    }
+
+    function resetTempo() {
+      const ex = getCurrentExercise();
+      delete appState.customTempos[ex.id];
+      saveState();
+      document.getElementById("tempoValueLabel").textContent = `${ex.defaultTempo}s / rep`;
+      updateStageUI();
+    }
+
+    function saveMachineLog() {
+      const ex = getCurrentExercise();
+      appState.machineLogs[ex.id] = {
+        seat: document.getElementById("seatPinInput").value,
+        weight: document.getElementById("weightKgInput").value
+      };
+      saveState();
+    }
+
+    // ==================== MY GYM PHOTO CAMERA & ZOOM ====================
+    function triggerCameraCapture() {
+      document.getElementById("gymPhotoInput").click();
+    }
+
+    function handlePhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxDim = 800;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL("image/jpeg", 0.75);
+          const ex = getCurrentExercise();
+          appState.customPhotos[ex.id] = compressed;
+          saveState();
+          renderExerciseVisual(ex);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function openZoomModal() {
+      const ex = getCurrentExercise();
+      document.getElementById("zoomTitle").textContent = ex.name;
+      const customPhoto = appState.customPhotos[ex.id];
+      document.getElementById("zoomContent").innerHTML = customPhoto
+        ? `<img src="${customPhoto}" alt="${ex.name}" />`
+        : (SVG_DIAGRAMS[ex.svgKey] || "");
+      document.getElementById("zoomModal").classList.add("open");
+    }
+
+    function closeZoomModal() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ==================== 10-WEEK SCHEDULE & PACES VIEWS ====================
+    function openScheduleView() {
+      showView("view-schedule");
+      const todayIso = getTodayDayObj().iso;
+      const container = document.getElementById("scheduleContainer");
+      let html = "";
+
+      for (let wk = 1; wk <= 10; wk++) {
+        const wkDays = TEN_WEEK_DAYS.filter(d => d.weekNum === wk);
+        if (!wkDays.length) continue;
+        html += `<div class="card week-block"><h2>Week ${wk}</h2>`;
+        wkDays.forEach(d => {
+          const isToday = d.iso === todayIso;
+          const isDone = Boolean(appState.completedDates[d.iso]);
+          const wName = d.workoutId === "REST"
+            ? "Complete Rest & Recovery"
+            : WORKOUTS[d.workoutId].title;
+          const badge = isDone
+            ? `<span class="badge badge-teal">✓ Done</span>`
+            : (d.workoutId === "REST"
+                ? `<span class="badge" style="background:#E2E8F0; color:#475569;">Rest</span>`
+                : `<span class="badge badge-indigo">${d.workoutId}</span>`);
+          const clickAttr = d.workoutId === "REST" ? "" : `onclick="launchWorkout('${d.workoutId}')"`;
+          html += `
+            <div class="day-row ${isToday ? "today" : ""} ${isDone ? "done" : ""}" ${clickAttr}>
+              <div>
+                <div style="font-weight:800; font-size:15px;">${d.label} ${isToday ? "• TODAY" : ""}</div>
+                <div style="font-size:13px; color:var(--muted);">${wName}</div>
+              </div>
+              ${badge}
+            </div>`;
+        });
+        html += `</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function openPacesView() {
+      showView("view-paces");
+      const allRepExercises = [
+        ...WORKOUTS.W1.exercises.filter(e => e.type === "reps"),
+        ...WORKOUTS.W2.exercises.filter(e => e.type === "reps")
+      ];
+      const container = document.getElementById("pacesListContainer");
+      container.innerHTML = allRepExercises.map(ex => {
+        const cur = getExerciseTempo(ex);
+        return `
+          <div style="border:1.5px solid var(--border); border-radius:14px; padding:12px; margin-bottom:10px; background:var(--card-alt);">
+            <div style="font-weight:800; font-size:16px;">${ex.name}</div>
+            <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">Default: ${ex.defaultTempo}s/rep</div>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <button class="tempo-btn" onclick="updatePaceFromList('${ex.id}', -1)">- 1s</button>
+              <span style="font-size:17px; font-weight:800;">${cur} sec / rep</span>
+              <button class="tempo-btn" onclick="updatePaceFromList('${ex.id}', 1)">+ 1s</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function updatePaceFromList(exId, delta) {
+      const all = [...WORKOUTS.W1.exercises, ...WORKOUTS.W2.exercises];
+      const ex = all.find(e => e.id === exId);
+      const cur = getExerciseTempo(ex);
+      appState.customTempos[exId] = Math.max(1, Math.min(20, cur + delta));
+      saveState();
+      openPacesView();
+    }
+
+    loadState();
+    renderHome();
+  </script>
+</body>
+</html>
